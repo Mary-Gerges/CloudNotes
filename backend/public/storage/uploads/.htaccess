@@ -1,0 +1,7 @@
+Options -Indexes
+
+# Only static uploads live here; never execute anything.
+<FilesMatch "\.(php|phar|phtml|cgi|pl|py)$">
+    Require all denied
+</FilesMatch>
+

@@ -1,0 +1,29 @@
+# Dependencies
+backend/vendor/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+
+# Environment
+.env
+frontend/.env
+backend/.env
+
+# Logs & runtime
+backend/storage/logs/*
+backend/storage/rate_limits/*
+backend/storage/uploads/*
+!backend/storage/logs/.gitkeep
+!backend/storage/rate_limits/.gitkeep
+!backend/storage/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Composer
+backend/composer.lock

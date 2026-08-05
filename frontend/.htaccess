@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never expose internals
+  RewriteRule ^(node_modules|src)/ - [F,L]
+  RewriteRule ^\. - [F,L]
+
+  # Serve built assets from the dist folder
+  RewriteRule ^assets/(.*)$ dist/assets/$1 [L]
+
+  # Serve existing files/directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback: client-side routes go to the production app
+  RewriteRule ^ dist/index.html [L]
+</IfModule>
+
+DirectoryIndex dist/index.html index.html

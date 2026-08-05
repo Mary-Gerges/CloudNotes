@@ -1,0 +1,677 @@
+{
+  "info": {
+    "name": "CloudNotes API",
+    "description": "Full REST API for the CloudNotes platform (React + PHP 8.2 + MySQL).\n\nSetup:\n1. Start XAMPP Apache + MySQL.\n2. Import backend/database/schema.sql and seed.sql into the `cloudnotes` database.\n3. Update the collection variable `baseUrl` if your backend lives elsewhere.\n4. Call \"Auth > Login (demo)\" and run the \"Set auth token\" script — every authenticated request then carries the token automatically.\n\nSeed accounts (password: `password`):\n- admin@cloudnotes.test (admin)\n- demo@cloudnotes.test (user)\n- bob@cloudnotes.test (user)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/cloudnotes/backend/public/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "noteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "folderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tagId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (demo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}/auth/login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@cloudnotes.test\",\n  \"password\": \"password\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) {",
+                  "  pm.collectionVariables.set('token', json.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}/auth/login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@cloudnotes.test\",\n  \"password\": \"password\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) {",
+                  "  pm.collectionVariables.set('token', json.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}/auth/register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New User\",\n  \"email\": \"new@cloudnotes.test\",\n  \"password\": \"password1\",\n  \"password_confirmation\": \"password1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/refresh", "host": ["{{baseUrl}}/auth/refresh"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) {",
+                  "  pm.collectionVariables.set('token', json.data.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}/auth/me"] }
+          }
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/forgot-password", "host": ["{{baseUrl}}/auth/forgot-password"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@cloudnotes.test\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/reset-password", "host": ["{{baseUrl}}/auth/reset-password"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@cloudnotes.test\",\n  \"token\": \"PASTE_RESET_TOKEN\",\n  \"password\": \"password\",\n  \"password_confirmation\": \"password\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}/auth/logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "List notes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/notes?page=1&per_page=24&sort=updated_desc&status=active",
+              "host": ["{{baseUrl}}/notes"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "24" },
+                { "key": "sort", "value": "updated_desc" },
+                { "key": "status", "value": "active" },
+                { "key": "q", "value": "", "disabled": true },
+                { "key": "folder_id", "value": "", "disabled": true },
+                { "key": "tag_id", "value": "", "disabled": true },
+                { "key": "favorite", "value": "", "disabled": true },
+                { "key": "priority", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/notes", "host": ["{{baseUrl}}/notes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Welcome to CloudNotes\",\n  \"content\": \"Plain text version\",\n  \"rich_text\": \"<p>Hello <strong>world</strong>!</p>\",\n  \"color\": \"#eef2ff\",\n  \"priority\": \"medium\",\n  \"tags\": []\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('noteId', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get note",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}", "host": ["{{baseUrl}}/notes/{{noteId}}"] }
+          }
+        },
+        {
+          "name": "Update note",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}", "host": ["{{baseUrl}}/notes/{{noteId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title\",\n  \"rich_text\": \"<p>New content</p>\",\n  \"priority\": \"high\",\n  \"color\": \"#ecfdf5\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Archive note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/archive", "host": ["{{baseUrl}}/notes/{{noteId}}/archive"] }
+          }
+        },
+        {
+          "name": "Unarchive note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/unarchive", "host": ["{{baseUrl}}/notes/{{noteId}}/unarchive"] }
+          }
+        },
+        {
+          "name": "Pin note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/pin", "host": ["{{baseUrl}}/notes/{{noteId}}/pin"] }
+          }
+        },
+        {
+          "name": "Favorite note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/favorite", "host": ["{{baseUrl}}/notes/{{noteId}}/favorite"] }
+          }
+        },
+        {
+          "name": "Duplicate note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/duplicate", "host": ["{{baseUrl}}/notes/{{noteId}}/duplicate"] }
+          }
+        },
+        {
+          "name": "Move note to folder",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/move", "host": ["{{baseUrl}}/notes/{{noteId}}/move"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folder_id\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload image to note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/upload-image", "host": ["{{baseUrl}}/notes/{{noteId}}/upload-image"] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "image", "type": "file", "src": [] }]
+            }
+          }
+        },
+        {
+          "name": "Share note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/share", "host": ["{{baseUrl}}/notes/{{noteId}}/share"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bob@cloudnotes.test\",\n  \"permission\": \"view\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Restore from trash",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/restore", "host": ["{{baseUrl}}/notes/{{noteId}}/restore"] }
+          }
+        },
+        {
+          "name": "Delete note (soft)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}", "host": ["{{baseUrl}}/notes/{{noteId}}"] }
+          }
+        },
+        {
+          "name": "Create share link",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/share-link", "host": ["{{baseUrl}}/notes/{{noteId}}/share-link"] }
+          }
+        },
+        {
+          "name": "Revoke share link",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notes/{{noteId}}/share-link", "host": ["{{baseUrl}}/notes/{{noteId}}/share-link"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Folders & Tags",
+      "item": [
+        {
+          "name": "List folders (tree)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/folders", "host": ["{{baseUrl}}/folders"] }
+          }
+        },
+        {
+          "name": "Create folder",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/folders", "host": ["{{baseUrl}}/folders"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Work\",\n  \"color\": \"#6366f1\",\n  \"parent_id\": null\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('folderId', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update folder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/folders/{{folderId}}", "host": ["{{baseUrl}}/folders/{{folderId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Work (renamed)\",\n  \"color\": \"#10b981\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete folder",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/folders/{{folderId}}", "host": ["{{baseUrl}}/folders/{{folderId}}"] }
+          }
+        },
+        {
+          "name": "List tags",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/tags", "host": ["{{baseUrl}}/tags"] }
+          }
+        },
+        {
+          "name": "Create tag",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/tags", "host": ["{{baseUrl}}/tags"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"important\",\n  \"color\": \"#ef4444\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('tagId', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update tag",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/tags/{{tagId}}", "host": ["{{baseUrl}}/tags/{{tagId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"urgent\",\n  \"color\": \"#f59e0b\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete tag",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/tags/{{tagId}}", "host": ["{{baseUrl}}/tags/{{tagId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sharing",
+      "item": [
+        {
+          "name": "Shared with me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/shares/with-me", "host": ["{{baseUrl}}/shares/with-me"] }
+          }
+        },
+        {
+          "name": "Shared by me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/shares/by-me", "host": ["{{baseUrl}}/shares/by-me"] }
+          }
+        },
+        {
+          "name": "Update share permission",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/shares/1", "host": ["{{baseUrl}}/shares/1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permission\": \"edit\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Revoke share",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/shares/1", "host": ["{{baseUrl}}/shares/1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications & Dashboard",
+      "item": [
+        {
+          "name": "List notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notifications", "host": ["{{baseUrl}}/notifications"] }
+          }
+        },
+        {
+          "name": "Unread count",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notifications/unread-count", "host": ["{{baseUrl}}/notifications/unread-count"] }
+          }
+        },
+        {
+          "name": "Mark all read",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/notifications/read-all", "host": ["{{baseUrl}}/notifications/read-all"] }
+          }
+        },
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard", "host": ["{{baseUrl}}/dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Admin stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/stats", "host": ["{{baseUrl}}/admin/stats"] }
+          }
+        },
+        {
+          "name": "Admin users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users?page=1&per_page=15",
+              "host": ["{{baseUrl}}/admin/users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "15" },
+                { "key": "search", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update user (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/admin/users/{{userId}}", "host": ["{{baseUrl}}/admin/users/{{userId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": true,\n  \"role\": \"user\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete user (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/users/{{userId}}", "host": ["{{baseUrl}}/admin/users/{{userId}}"] }
+          }
+        },
+        {
+          "name": "Admin storage",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/storage", "host": ["{{baseUrl}}/admin/storage"] }
+          }
+        },
+        {
+          "name": "Admin activity logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/logs?page=1&per_page=25",
+              "host": ["{{baseUrl}}/admin/logs"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "25" },
+                { "key": "action", "value": "", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public (share-by-link)",
+      "item": [
+        {
+          "name": "Get shared note (public)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/shared/PASTE_TOKEN", "host": ["{{baseUrl}}/shared/PASTE_TOKEN"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}/health"] }
+          }
+        }
+      ]
+    }
+  ]
+}

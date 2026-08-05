@@ -1,0 +1,28 @@
+
+> cloudnotes-frontend@1.0.0 dev
+> vite
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m1042[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.29.1:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.245.1:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.11:[1m5173[22m/[39m
+[2m12:31:46 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mindex.html[22m
+[2m12:31:46 AM[22m [36m[1m[vite][22m[39m [32mvite.config.js changed, restarting server...[39m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/folders/FolderCard.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/main.jsx[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/notes/NoteCard.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Topbar.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/tags/TagCard.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/notes/NoteCard.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/tags/TagCard.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/Dashboard.jsx, /src/index.css[22m
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/NoteEditorPage.jsx, /src/index.css[22m
+Re-optimizing dependencies because lockfile has changed
+[2m12:31:47 AM[22m [36m[1m[vite][22m[39m server restarted.
+[2m12:51:35 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m12:51:38 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m12:51:40 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m12:51:42 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
